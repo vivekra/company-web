@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   applicationName: SITE.name,
   authors: [{ name: SITE.name, url: SITE.url }],
   formatDetection: { telephone: true, email: true, address: true },
-  icons: { icon: "/icon.png", apple: "/apple-icon.png" },
+  icons: { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/icon.png", type: "image/png", sizes: "512x512" }], apple: "/apple-icon.png" },
   alternates: { canonical: SITE.url, types: { "text/plain": [{ url: "/llms.txt", title: "llms.txt" }] } },
   openGraph: { siteName: SITE.name, locale: "en_IN", type: "website", images: [{ url: "/og.png", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image" },
