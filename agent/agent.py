@@ -2,7 +2,8 @@
 
 A clone of the TechArima ArimaAI agent, adapted for Talentegra:
   * one agent serves both the chat panel (participant attribute mode=text) and voice calls;
-  * speech in English, Tamil and Hindi through Sarvam AI (Saaras STT, Bulbul TTS);
+  * speech in English, Tamil and Hindi through LiveKit Inference (Deepgram Nova-3 STT, Cartesia Sonic-3 TTS),
+    the same stack as ArimaAI, so only the LiveKit credentials are needed;
   * knowledge comes from the website (/api/meera/knowledge), so it matches the published programmes;
   * callbacks become TACRM leads through the website (/api/meera/lead), the same path as web forms;
   * transcripts are stored in the private Supabase bucket `transcripts` when configured.
@@ -30,7 +31,8 @@ from livekit.agents import (
     cli,
     function_tool,
 )
-from livekit.plugins import sarvam, silero
+from livekit.agents import inference
+from livekit.plugins import silero
 from livekit.plugins.turn_detector.multilingual import MultilingualModel
 
 from knowledge import FALLBACK_KNOWLEDGE, instructions
@@ -39,7 +41,9 @@ load_dotenv()
 log = logging.getLogger("meera-agent")
 
 WEBSITE_URL = os.getenv("WEBSITE_URL", "https://www.talentegra.com").rstrip("/")
-LANG_CODES = {"en": "en-IN", "ta": "ta-IN", "hi": "hi-IN"}
+LANG_CODES = {"en": "en", "ta": "ta", "hi": "hi"}
+# Same Cartesia voice as ArimaAI. Sonic-3 voices are multilingual, so one voice speaks all three languages.
+DEFAULT_VOICE = "9626c31c-bec5-4cca-baa8-f8ba9e84c8bc"
 GREETINGS = {
     "en": "Greet the visitor in English in one or two short sentences: say you are Meera, Talentegra's AI assistant, "
     "that you can help with programmes, the four-module structure, fees and admissions, and ask what they would like to know.",
@@ -166,13 +170,14 @@ async def entrypoint(ctx: JobContext) -> None:
     meera = Meera(knowledge, "chat" if text_only else "voice", lang, ctx.room.name)
 
     session = AgentSession(
-        # Sarvam Saaras detects English, Tamil and Hindi (and code-mixed speech) automatically.
-        stt=sarvam.STTRealtime(model="saaras:v4", language="auto", mode="transcribe"),
+        # All three run through LiveKit Inference: no provider API keys, billed to the LiveKit project.
+        # The visitor picks the language in the website panel; STT and TTS follow that choice.
+        stt=inference.STT(model=os.getenv("MEERA_STT", "deepgram/nova-3"), language=LANG_CODES[lang]),
         llm=os.getenv("MEERA_LLM", "openai/gpt-4.1-mini"),
-        tts=sarvam.TTS(
-            target_language_code=LANG_CODES[lang],
-            model=os.getenv("SARVAM_TTS_MODEL", "bulbul:v3"),
-            speaker=os.getenv("SARVAM_TTS_SPEAKER", "ishita"),
+        tts=inference.TTS(
+            model=os.getenv("MEERA_TTS", "cartesia/sonic-3"),
+            voice=os.getenv("MEERA_VOICE", DEFAULT_VOICE),
+            language=LANG_CODES[lang],
         ),
         vad=ctx.proc.userdata["vad"],
         turn_detection=MultilingualModel(),

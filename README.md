@@ -65,11 +65,11 @@ Then create a staff user in Supabase Auth and set their `profiles.role` to `admi
 Meera is a clone of TechArima's ArimaAI. One LiveKit agent answers both the chat panel and voice calls.
 
 - **Website:** `components/meera/*` holds the launcher, chat panel, voice panel and language picker. `app/api/livekit/token` creates one private room per visitor and dispatches the agent named `MEERA_AGENT_NAME`. If the agent doesn't join, chat falls back to `/api/chat`, which uses Claude through `ANTHROPIC_API_KEY`.
-- **Agent:** `agent/` is a Python LiveKit Agents 1.9 worker. Speech-to-text is Sarvam Saaras v4, which auto-detects English, Tamil and Hindi. Text-to-speech is Sarvam Bulbul v3, in the visitor's chosen language. The LLM runs through LiveKit Inference. The agent fetches its knowledge from `/api/meera/knowledge`, so it always matches the published content. It posts callbacks to `/api/meera/lead` only after the visitor explicitly agrees to be contacted.
+- **Agent:** `agent/` is a Python LiveKit Agents 1.9 worker. Like ArimaAI, speech and the LLM all run through LiveKit Inference, so only the LiveKit credentials are needed: Deepgram Nova-3 for speech-to-text, Cartesia Sonic-3 for text-to-speech (the ArimaAI voice) and GPT-4.1 mini. Both speech models support English, Tamil and Hindi, and they follow the language the visitor picks in the panel. The agent fetches its knowledge from `/api/meera/knowledge`, so it always matches the published content. It posts callbacks to `/api/meera/lead` only after the visitor explicitly agrees to be contacted.
 
 ```bash
 cd agent
-cp .env.example .env    # LiveKit, SARVAM_API_KEY, WEBSITE_URL, MEERA_AGENT_SECRET
+cp .env.example .env    # LiveKit credentials, WEBSITE_URL, MEERA_AGENT_SECRET
 pip install -r requirements.txt
 python agent.py download-files
 python agent.py dev     # local test
@@ -127,5 +127,5 @@ BASE_URL=http://localhost:3000 npm run check:links   # crawls every page, sitema
 - Per-programme fee (within ₹75,000 to ₹1,50,000), duration, delivery formats and batch dates.
 - Privacy, Terms and Refund pages need legal review. The data retention periods (24 months for enquiries, 12 months for Meera recordings) and the refund commitments for cancelled batches are proposals.
 - Insights articles are short editorial pieces written for launch. They should be reviewed.
-- Meera hosting (LiveKit Cloud project), a Sarvam API key and the Sarvam voice choice (`SARVAM_TTS_SPEAKER`).
+- Meera hosting (LiveKit Cloud project) and a listen-through of the Tamil and Hindi voice (`MEERA_VOICE` can be changed).
 - Open curriculum questions: whether to keep AIX as an overview topic, whether to add a PHP/Laravel elective, and the GPU lab set-up.
