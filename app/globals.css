@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-[16px] text-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-display; line-height: 1.12; }
+  :focus-visible { outline: 3px solid #5368B5; outline-offset: 2px; }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-[15px] font-semibold transition-colors; }
+  .btn-primary { @apply bg-brand text-white hover:bg-brand-text; }
+  .btn-accent { @apply bg-accent text-white hover:bg-accent-dark; }
+  .btn-ghost { @apply border border-line bg-white text-ink hover:border-brand hover:text-brand-text; }
+  .btn-outline-light { @apply border border-white/30 text-white hover:bg-white/10; }
+  .eyebrow { @apply text-[13px] font-bold uppercase tracking-[0.14em]; }
+  .field { @apply block min-h-[48px] w-full rounded-xl border border-line bg-white px-4 py-2.5 text-[15px] outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20; }
+  .card { @apply rounded-2xl border border-line bg-white p-6 shadow-sm; }
+  .prose-t { @apply max-w-3xl text-[16.5px] leading-relaxed; }
+  .prose-t h2 { @apply mb-3 mt-10 text-[24px] font-extrabold; }
+  .prose-t h3 { @apply mb-2 mt-6 text-[19px] font-bold; }
+  .prose-t p { @apply mb-4; }
+  .prose-t ul { @apply mb-4 list-disc space-y-1.5 pl-6; }
+  .prose-t a { @apply font-medium text-brand-text underline; }
+  .meera-bars { --lk-va-bar-color: #5368B5; }
+}
+
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 1rem; top: 1rem; z-index: 100; @apply rounded-lg bg-white px-4 py-2 font-semibold shadow-lg; }
