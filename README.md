@@ -43,11 +43,11 @@ TACRM owns the database schema and its migrations. They live in `talentegra/TACR
 
 | Object | How the website uses it |
 | --- | --- |
-| `categories`, `programmes`, `programme_modules` | Reads published rows as anon (RLS). The CMS writes them as a signed-in user whose `profiles.role` is `admin` or `content_editor`. |
+| `categories`, `courses`, `course_modules` (the site's programmes; the shared schema calls them courses) | Reads published rows as anon (RLS). The CMS writes them as a signed-in user whose `profiles.role` is `admin` or `content_editor`. |
 | `capture_lead(...)` RPC | Every form and every Meera callback goes through it (`lib/leads.ts`), using the service role. It de-duplicates leads on email or phone. |
 | `lead_events` | `assistant_conversation` (Meera) and `brochure_downloaded`. |
 | `brochures` table and private `brochures` bucket | The current brochure per programme is downloaded through a 5-minute signed URL. |
-| `public_upcoming_batches` view | Shows the "Next batch" date on programme pages. |
+| `public_upcoming_batches` view (kind = course) | Shows the "Next batch" date on programme pages. |
 | `verify_certificate(p_public_id)` RPC | Certificate verification pages. |
 | Private `transcripts` bucket | Meera conversation transcripts, uploaded by the agent. |
 

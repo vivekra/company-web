@@ -36,7 +36,7 @@ async function storeInSupabase(lead: LeadInput): Promise<string | null> {
 
   let programmeId: string | null = null;
   if (lead.programmeSlug) {
-    const { data } = await db.from("programmes").select("id").eq("slug", lead.programmeSlug).maybeSingle();
+    const { data } = await db.from("courses").select("id").eq("slug", lead.programmeSlug).maybeSingle();
     programmeId = (data as { id: string } | null)?.id ?? null;
   }
 
@@ -47,7 +47,8 @@ async function storeInSupabase(lead: LeadInput): Promise<string | null> {
     p_full_name: lead.fullName,
     p_email: lead.email?.toLowerCase() ?? null,
     p_phone: lead.phone ?? null,
-    p_programme_id: programmeId,
+    p_programme_id: null,
+    p_course_id: programmeId,
     p_message: lead.message ?? null,
     p_consent_at: lead.consentAt,
     p_details: {

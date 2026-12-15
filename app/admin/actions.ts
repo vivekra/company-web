@@ -59,7 +59,7 @@ export async function saveProgramme(_prev: AdminState, form: FormData): Promise<
   if (fee !== null && (fee < 75000 || fee > 150000)) return { error: "Fee must be between ₹75,000 and ₹1,50,000." };
 
   const modules = [1, 2, 3, 4].map((n) => ({
-    programme_id: d.id,
+    course_id: d.id,
     position: n,
     title: String(raw[`m${n}_title`] ?? "").trim(),
     topics: lines(String(raw[`m${n}_topics`] ?? "")),
@@ -72,9 +72,9 @@ export async function saveProgramme(_prev: AdminState, form: FormData): Promise<
 
   const { db } = staff;
   // Modules first, so a published programme always has all four (positions 1 to 4 are unique in the database).
-  const { error: mErr } = await db.from("programme_modules").upsert(modules, { onConflict: "programme_id,position" });
+  const { error: mErr } = await db.from("course_modules").upsert(modules, { onConflict: "course_id,position" });
   if (mErr) return { error: `Modules: ${mErr.message}` };
-  const { error } = await db.from("programmes").update({
+  const { error } = await db.from("courses").update({
     title: d.title,
     short_title: d.short_title,
     status: d.status,

@@ -1,4 +1,4 @@
-// Generates supabase/seed.sql from lib/content.ts: categories, programmes and their four modules.
+// Generates supabase/seed.sql from lib/content.ts: categories, courses (the site's programmes) and their four modules.
 // Run after TACRM's shared migrations (talentegra/TACRM packages/db) have created the schema:
 //   npm run seed:sql && psql "$DATABASE_URL" -f supabase/seed.sql
 import { CATEGORIES, PROGRAMMES } from "../lib/content.ts";
@@ -17,14 +17,14 @@ out.push("");
 
 PROGRAMMES.forEach((p, i) => {
   // Inserted as draft first so the "published needs exactly four modules" check passes, then published.
-  out.push(`insert into programmes (slug, title, short_title, category_id, status, curriculum_status, flagship, level, audience, summary, description, certification, outcomes, career_roles, lab_note, fee_inr, duration, formats, keywords, position)
+  out.push(`insert into courses (slug, title, short_title, category_id, status, curriculum_status, flagship, level, audience, summary, description, certification, outcomes, career_roles, lab_note, fee_inr, duration, formats, keywords, position)
   values (${q(p.slug)}, ${q(p.title)}, ${q(p.shortTitle)}, (select id from categories where slug = ${q(p.category)}), 'draft', ${q(p.curriculumStatus)}, ${p.flagship ? "true" : "false"}, ${q(p.level)}, ${q(p.audience)}, ${q(p.summary)}, ${q(p.description)}, ${q(p.certification)}, ${arr(p.outcomes)}, ${arr(p.careerRoles)}, ${q(p.labNote ?? null)}, ${p.feeInr ?? "null"}, ${q(p.duration)}, ${arr(p.formats)}, ${arr(p.keywords)}, ${i + 1})
   on conflict (slug) do update set title = excluded.title, short_title = excluded.short_title, category_id = excluded.category_id, curriculum_status = excluded.curriculum_status, flagship = excluded.flagship, level = excluded.level, audience = excluded.audience, summary = excluded.summary, description = excluded.description, certification = excluded.certification, outcomes = excluded.outcomes, career_roles = excluded.career_roles, lab_note = excluded.lab_note, keywords = excluded.keywords, position = excluded.position;`);
   for (const m of p.modules) {
-    out.push(`insert into programme_modules (programme_id, position, title, topics, practical, tools) values ((select id from programmes where slug = ${q(p.slug)}), ${m.position}, ${q(m.title)}, ${arr(split(m.topics))}, ${q(m.practical)}, ${arr(split(m.tools))})
-  on conflict (programme_id, position) do update set title = excluded.title, topics = excluded.topics, practical = excluded.practical, tools = excluded.tools;`);
+    out.push(`insert into course_modules (course_id, position, title, topics, practical, tools) values ((select id from courses where slug = ${q(p.slug)}), ${m.position}, ${q(m.title)}, ${arr(split(m.topics))}, ${q(m.practical)}, ${arr(split(m.tools))})
+  on conflict (course_id, position) do update set title = excluded.title, topics = excluded.topics, practical = excluded.practical, tools = excluded.tools;`);
   }
-  out.push(`update programmes set status = ${q(p.status)} where slug = ${q(p.slug)};`, "");
+  out.push(`update courses set status = ${q(p.status)} where slug = ${q(p.slug)};`, "");
 });
 out.push("commit;");
 console.log(out.join("\n"));

@@ -9,7 +9,7 @@ type Row = { id: string; slug: string; title: string; status: string; curriculum
 export default async function AdminHome() {
   const staff = await requireStaff();
   if (!staff) return <div className="container py-16"><p className="card">The CMS needs Supabase. See README for setup.</p></div>;
-  const { data } = await staff.db.from("programmes").select("id,slug,title,status,curriculum_status,fee_inr,updated_at").order("position");
+  const { data } = await staff.db.from("courses").select("id,slug,title,status,curriculum_status,fee_inr,updated_at").order("position");
   const rows = (data ?? []) as Row[];
   return (
     <div className="container py-12">

@@ -2,6 +2,7 @@ import { cache } from "react";
 import { publicClient } from "./supabase/public";
 import { ARTICLES, CATEGORIES, FAQS, MENTORS, PROGRAMMES, STAGES, type Article, type Category, type Faq, type Mentor, type Module, type Programme } from "./content";
 
+// The website's "programmes" are single-subject courses in the shared schema (table `courses`).
 // Reads published content from Supabase when it is configured, otherwise from lib/content.ts.
 // Pages revalidate every few minutes, so edits published in the admin CMS appear without a redeploy.
 
@@ -25,14 +26,14 @@ type ProgrammeRow = {
   formats: string[];
   keywords: string[];
   categories: { slug: string } | null;
-  programme_modules: { position: number; title: string; topics: string[] | string; practical: string; tools: string[] | string }[];
+  course_modules: { position: number; title: string; topics: string[] | string; practical: string; tools: string[] | string }[];
 };
 
 // TACRM's schema stores topics and tools as text[]; the site shows them as comma-separated text.
 const list = (v: string[] | string | null) => (Array.isArray(v) ? v.join(", ") : v ?? "");
 
 function mapProgramme(r: ProgrammeRow): Programme | null {
-  const mods = [...(r.programme_modules ?? [])].sort((a, b) => a.position - b.position);
+  const mods = [...(r.course_modules ?? [])].sort((a, b) => a.position - b.position);
   if (mods.length !== 4 || !r.categories) return null; // never show a programme without all four modules
   return {
     slug: r.slug,
@@ -69,8 +70,8 @@ export const getProgrammes = cache(async (): Promise<Programme[]> => {
   const db = publicClient();
   if (db) {
     const { data, error } = await db
-      .from("programmes")
-      .select("*, categories(slug), programme_modules(position,title,topics,practical,tools)")
+      .from("courses")
+      .select("*, categories(slug), course_modules(position,title,topics,practical,tools)")
       .eq("status", "published")
       .order("position");
     if (!error && data && data.length) {
@@ -114,6 +115,7 @@ export const getUpcomingBatches = cache(async (): Promise<Batch[]> => {
   const { data, error } = await db
     .from("public_upcoming_batches")
     .select("programme_slug,starts_on,format")
+    .eq("kind", "course")
     .gte("starts_on", today)
     .order("starts_on");
   if (error || !data) return [];
