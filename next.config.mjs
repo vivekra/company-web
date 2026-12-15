@@ -19,6 +19,7 @@ const legacy = [
   ["/terms.php", "/terms"],
   ["/terms-conditions.php", "/terms"],
   ["/phpinfo.php", "/"],
+  ["/meera", "/ai-assistant"],
 ];
 
 const securityHeaders = [

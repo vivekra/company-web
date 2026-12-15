@@ -41,15 +41,21 @@ load_dotenv()
 log = logging.getLogger("meera-agent")
 
 WEBSITE_URL = os.getenv("WEBSITE_URL", "https://www.talentegra.com").rstrip("/")
+# The assistant's name, set once in the agent's secrets (defaults to Meera). Keep it the same as
+# NEXT_PUBLIC_ASSISTANT_NAME on the website.
+AI_NAME = os.getenv("ASSISTANT_NAME", "").strip() or "Meera"
+AI_NAME_TA = os.getenv("ASSISTANT_NAME_TA", "").strip() or ("மீரா" if AI_NAME == "Meera" else AI_NAME)
+AI_NAME_HI = os.getenv("ASSISTANT_NAME_HI", "").strip() or ("मीरा" if AI_NAME == "Meera" else AI_NAME)
+
 LANG_CODES = {"en": "en", "ta": "ta", "hi": "hi"}
 # Same Cartesia voice as ArimaAI. Sonic-3 voices are multilingual, so one voice speaks all three languages.
 DEFAULT_VOICE = "9626c31c-bec5-4cca-baa8-f8ba9e84c8bc"
 GREETINGS = {
-    "en": "Greet the visitor in English in one or two short sentences: say you are Meera, Talentegra's AI assistant, "
+    "en": f"Greet the visitor in English in one or two short sentences: say you are {AI_NAME}, Talentegra's AI assistant, "
     "that you can help with programmes, the four-module structure, fees and admissions, and ask what they would like to know.",
-    "ta": "Greet the visitor in Tamil in one or two short sentences: say you are Meera, Talentegra's AI assistant, "
+    "ta": f"Greet the visitor in Tamil in one or two short sentences: say you are {AI_NAME_TA}, Talentegra's AI assistant, "
     "that you can help with programmes, modules, fees and admissions, and ask how you can help.",
-    "hi": "Greet the visitor in Hindi in one or two short sentences: say you are Meera, Talentegra's AI assistant, "
+    "hi": f"Greet the visitor in Hindi in one or two short sentences: say you are {AI_NAME_HI}, Talentegra's AI assistant, "
     "that you can help with programmes, modules, fees and admissions, and ask how you can help.",
 }
 
@@ -67,7 +73,7 @@ async def fetch_knowledge() -> str:
 
 class Meera(Agent):
     def __init__(self, knowledge: str, channel: str, lang: str, room_name: str) -> None:
-        super().__init__(instructions=instructions(knowledge, lang))
+        super().__init__(instructions=instructions(knowledge, lang, AI_NAME))
         self.channel = channel
         self.lang = lang
         self.room_name = room_name

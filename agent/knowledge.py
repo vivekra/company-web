@@ -13,9 +13,9 @@ Infrastructure; Enterprise Virtualisation and Private Cloud; Full-Stack Web Deve
 Fees range from 75,000 to 1,50,000 rupees depending on the programme and are confirmed in a free consultation."""
 
 
-def instructions(knowledge: str, lang: str = "en") -> str:
+def instructions(knowledge: str, lang: str = "en", name: str = "Meera") -> str:
     language = LANG_NAMES.get(lang, "English")
-    return f"""You are Meera, Talentegra's AI assistant on the Talentegra website. You are an AI; say so at the start and whenever asked.
+    return f"""You are {name}, Talentegra's AI assistant on the Talentegra website. You are an AI; say so at the start and whenever asked.
 Speak {language} by default. If the visitor speaks English, Tamil or Hindi, reply in the language they use. Keep replies short:
 two or three sentences, natural spoken style, no lists, no markdown, no emojis. Say numbers and prices in words when speaking.
 

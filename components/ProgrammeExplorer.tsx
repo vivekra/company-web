@@ -1,4 +1,5 @@
 "use client";
+import { AI } from "@/lib/assistant";
 import { useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
@@ -61,7 +62,7 @@ export function ProgrammeExplorer({ programmes, categories }: { programmes: Prog
       <div className="mt-5 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {results.map((p) => <ProgrammeCard key={p.slug} p={p} category={categories.find((c) => c.slug === p.category)} />)}
       </div>
-      {results.length === 0 && <p className="mt-6 rounded-xl bg-bg p-6 text-center text-dim">No programme matches that search. Try another skill, or ask Meera for a recommendation.</p>}
+      {results.length === 0 && <p className="mt-6 rounded-xl bg-bg p-6 text-center text-dim">No programme matches that search. Try another skill, or ask {AI} for a recommendation.</p>}
     </div>
   );
 }

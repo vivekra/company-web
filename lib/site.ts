@@ -1,3 +1,4 @@
+import { AI } from "@/lib/assistant";
 // Single source of truth for business details. Every value here was confirmed by Talentegra.
 export const SITE = {
   name: "Talentegra",
@@ -24,7 +25,7 @@ export const SITE = {
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=23%2C+Cholan+Street%2C+Mylarasu+Nagar%2C+Chrompet%2C+Chennai+600044",
   feeRange: "₹75,000 to ₹1,50,000",
-  assistantName: "Meera",
+  assistantName: `${AI}`,
 };
 
 export type NavItem = { href: string; label: string };
@@ -46,7 +47,7 @@ export const FOOTER_NAV: { title: string; links: NavItem[] }[] = [
       { href: "/learning-experience", label: "Learning Experience" },
       { href: "/mentors", label: "AI Mentors" },
       { href: "/career-pathways", label: "Career Pathways" },
-      { href: "/meera", label: "Meera AI Assistant" },
+      { href: "/ai-assistant", label: `${AI} AI Assistant` },
       { href: "/insights", label: "Insights" },
     ],
   },

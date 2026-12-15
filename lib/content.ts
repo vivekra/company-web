@@ -1,3 +1,4 @@
+import { AI } from "@/lib/assistant";
 // Seed content for the website. The same records are loaded into Supabase by supabase/seed.sql
 // (generated with `npm run seed:sql`); once Supabase is configured, the CMS becomes the source of truth.
 //
@@ -338,7 +339,7 @@ export const MENTORS: Mentor[] = [
   { slug: "full-stack-ai-mentor", name: "Full-Stack AI Mentor", focus: "TypeScript, React, Node.js and PostgreSQL", programmes: ["full-stack-web-development"], bio: "Reviews your code, explains errors and suggests tests, while teaching you to use AI assistants responsibly. Supervised by a human software trainer." },
 ];
 
-export type Faq = { q: string; a: string; group: "Programmes" | "Admissions" | "Fees and payments" | "AI mentors and Meera" | "Corporate" };
+export type Faq = { q: string; a: string; group: "Programmes" | "Admissions" | "Fees and payments" | "AI mentors and assistant" | "Corporate" };
 
 export const FAQS: Faq[] = [
   { group: "Programmes", q: "How is every Talentegra programme structured?", a: "Every programme has exactly four modules: Foundations, Professional Skills, Advanced Practice and a Capstone project. Each module combines topics, hands-on practical work and named tools, and the capstone is assessed by a panel." },
@@ -351,8 +352,8 @@ export const FAQS: Faq[] = [
   { group: "Fees and payments", q: "How much do the programmes cost?", a: "Programme fees range from ₹75,000 to ₹1,50,000 depending on the programme. The exact fee for each programme is shared during your consultation." },
   { group: "Fees and payments", q: "How do I pay the fee?", a: "After admission is confirmed, the admissions team sends you a secure payment link (Razorpay or Ippopay). Talentegra never asks for payment through a QR code on this website or through chat." },
   { group: "Fees and payments", q: "What is the refund policy?", a: "Refunds follow the published Refund Policy. Please read it before paying and ask your counsellor if anything is unclear." },
-  { group: "AI mentors and Meera", q: "What is an AI mentor?", a: "An AI mentor is an AI avatar that supports you between sessions: it explains concepts, helps with labs and quizzes you. Every AI mentor is trained and supervised by a Talentegra human trainer, and humans lead teaching and assessment." },
-  { group: "AI mentors and Meera", q: "Who is Meera?", a: "Meera is Talentegra's AI assistant. She answers questions about programmes and admissions by chat or voice in English, Tamil and Hindi, and can request a callback from the admissions team. Meera always tells you she is an AI." },
+  { group: "AI mentors and assistant", q: "What is an AI mentor?", a: "An AI mentor is an AI avatar that supports you between sessions: it explains concepts, helps with labs and quizzes you. Every AI mentor is trained and supervised by a Talentegra human trainer, and humans lead teaching and assessment." },
+  { group: "AI mentors and assistant", q: `Who is ${AI}?`, a: `${AI} is Talentegra's AI assistant, answering questions about programmes and admissions by chat or voice in English, Tamil and Hindi, and can request a callback from the admissions team. ${AI} always tells you it is an AI.` },
   { group: "Corporate", q: "Do you offer corporate training?", a: "Yes. Talentegra can adapt any programme for a team, with the same four-module structure. Use the corporate enquiry form to describe your team and goals." },
 ];
 

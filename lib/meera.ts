@@ -1,10 +1,11 @@
+import { AI, AI_TA, AI_HI } from "@/lib/assistant";
 import { ARTICLES, CATEGORIES, FAQS, MENTORS, PROGRAMMES } from "./content";
 import { SITE } from "./site";
 
 export const MEERA_LANGS = [
-  { code: "en", label: "English", greeting: "Hi, I'm Meera, Talentegra's AI assistant. Ask me about our programmes, the four-module structure, fees or admissions, or ask me to arrange a callback." },
-  { code: "ta", label: "தமிழ்", greeting: "வணக்கம், நான் மீரா, Talentegra-வின் AI உதவியாளர். எங்கள் பயிற்சித் திட்டங்கள், நான்கு தொகுதிகள், கட்டணம் அல்லது சேர்க்கை பற்றி கேளுங்கள்." },
-  { code: "hi", label: "हिन्दी", greeting: "नमस्ते, मैं मीरा हूँ, Talentegra की AI सहायक। हमारे प्रोग्राम, चार मॉड्यूल की संरचना, फ़ीस या एडमिशन के बारे में पूछिए।" },
+  { code: "en", label: "English", greeting: `Hi, I'm ${AI}, Talentegra's AI assistant. Ask me about our programmes, the four-module structure, fees or admissions, or ask me to arrange a callback.` },
+  { code: "ta", label: "தமிழ்", greeting: `வணக்கம், நான் ${AI_TA}, Talentegra-வின் AI உதவியாளர். எங்கள் பயிற்சித் திட்டங்கள், நான்கு தொகுதிகள், கட்டணம் அல்லது சேர்க்கை பற்றி கேளுங்கள்.` },
+  { code: "hi", label: "हिन्दी", greeting: `नमस्ते, मैं ${AI_HI} हूँ, Talentegra की AI सहायक। हमारे प्रोग्राम, चार मॉड्यूल की संरचना, फ़ीस या एडमिशन के बारे में पूछिए।` },
 ] as const;
 export type MeeraLang = (typeof MEERA_LANGS)[number]["code"];
 
@@ -43,7 +44,7 @@ ${articles}`;
 
 export function meeraSystemPrompt(lang: MeeraLang = "en") {
   const language = MEERA_LANGS.find((l) => l.code === lang)?.label ?? "English";
-  return `You are Meera, Talentegra's AI assistant on the Talentegra website. You are an AI and you say so if asked or at the start of a conversation. Reply in ${language} unless the visitor writes in another of English, Tamil or Hindi, in which case switch to their language.
+  return `You are ${AI}, Talentegra's AI assistant on the Talentegra website. You are an AI and you say so if asked or at the start of a conversation. Reply in ${language} unless the visitor writes in another of English, Tamil or Hindi, in which case switch to their language.
 
 Rules:
 - Answer only from the knowledge below. If you don't know, say so and offer a callback or the consultation page.

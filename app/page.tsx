@@ -1,3 +1,4 @@
+import { AI } from "@/lib/assistant";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, Bot, Building2, FlaskConical, GraduationCap, Layers, MessageSquare, Mic, ShieldCheck, Users } from "lucide-react";
 import { getArticles, getCategories, getFaqs, getMentors, getProgrammes } from "@/lib/data";
@@ -150,19 +151,19 @@ export default async function Home() {
       <Section tone="bg">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div>
-            <p className="eyebrow text-accent">Meera AI assistant</p>
-            <h2 className="mt-2 font-display text-[28px] font-extrabold md:text-[38px]">Questions? Ask Meera by chat or voice.</h2>
-            <p className="mt-4 text-[17px] leading-relaxed text-dim">Meera is Talentegra's AI assistant. She answers questions about programmes, modules and admissions in English, Tamil and Hindi, and can arrange a callback from our admissions team.</p>
+            <p className="eyebrow text-accent">{AI} AI assistant</p>
+            <h2 className="mt-2 font-display text-[28px] font-extrabold md:text-[38px]">Questions? Ask {AI} by chat or voice.</h2>
+            <p className="mt-4 text-[17px] leading-relaxed text-dim">{AI} is Talentegra's AI assistant, answering questions about programmes, modules and admissions in English, Tamil and Hindi, and can arrange a callback from our admissions team.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <OpenMeera mode="chat" className="btn btn-primary"><MessageSquare size={17} aria-hidden /> Chat with Meera</OpenMeera>
-              <OpenMeera mode="voice" className="btn btn-ghost"><Mic size={17} aria-hidden /> Talk to Meera</OpenMeera>
+              <OpenMeera mode="chat" className="btn btn-primary"><MessageSquare size={17} aria-hidden /> Chat with {AI}</OpenMeera>
+              <OpenMeera mode="voice" className="btn btn-ghost"><Mic size={17} aria-hidden /> Talk to {AI}</OpenMeera>
             </div>
-            <Link href="/meera" className="mt-4 inline-block text-[14px] font-semibold text-brand-text underline">How Meera works and handles your data</Link>
+            <Link href="/ai-assistant" className="mt-4 inline-block text-[14px] font-semibold text-brand-text underline">How {AI} works and handles your data</Link>
           </div>
           <div className="card space-y-3 bg-white" aria-hidden>
             <p className="ml-auto w-fit max-w-[80%] rounded-2xl bg-brand px-4 py-2 text-[14.5px] text-white">I'm a Linux admin. Which programme should I look at?</p>
             <p className="w-fit max-w-[85%] rounded-2xl bg-bg px-4 py-2 text-[14.5px]">With Linux experience, the Kubernetes and Cloud-Native Platform Engineering programme or DevOps Engineering are natural next steps. Would you like the module details, or shall I arrange a callback?</p>
-            <p className="text-[12px] text-dim">Example conversation. Meera is an AI assistant.</p>
+            <p className="text-[12px] text-dim">Example conversation. {AI} is an AI assistant.</p>
           </div>
         </div>
       </Section>

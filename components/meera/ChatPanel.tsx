@@ -1,4 +1,5 @@
 "use client";
+import { AI } from "@/lib/assistant";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Loader2, Send, X } from "lucide-react";
@@ -96,7 +97,7 @@ export function ChatPanel({ onClose, lang, setLang }: { onClose: () => void; lan
   async function sendRest(next: Msg[]) {
     const payload = next.filter((m) => !m.local).slice(-20).map(({ role, content }) => ({ role, content }));
     const r = await fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: payload, lang }) });
-    if (r.status === 503) throw new Error("Meera isn't switched on yet. Please call +91 99011 00221 or use the Contact page.");
+    if (r.status === 503) throw new Error(`${AI} isn't switched on yet. Please call +91 99011 00221 or use the Contact page.`);
     if (r.status === 429) throw new Error("You're sending messages very quickly. Please wait a few minutes.");
     if (!r.ok) throw new Error("Something went wrong. Please try again, or use the Contact page.");
     const data = (await r.json()) as { reply: string };
@@ -116,7 +117,7 @@ export function ChatPanel({ onClose, lang, setLang }: { onClose: () => void; lan
       const ok = await ensureConnected();
       if (ok && room.current) {
         await room.current.localParticipant.sendText(content, { topic: CHAT_TOPIC });
-        replyTimer.current = window.setTimeout(() => { setBusy(false); setErr("Meera didn't answer. Please try again, or use the Contact page."); }, REPLY_TIMEOUT_MS);
+        replyTimer.current = window.setTimeout(() => { setBusy(false); setErr(`${AI} didn't answer. Please try again, or use the Contact page.`); }, REPLY_TIMEOUT_MS);
         return;
       }
       await sendRest(next);
@@ -127,11 +128,11 @@ export function ChatPanel({ onClose, lang, setLang }: { onClose: () => void; lan
   }
 
   return (
-    <div role="dialog" aria-label="Chat with Meera" className="flex h-[34rem] max-h-[80vh] w-[min(24rem,calc(100vw-2rem))] animate-rise flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-2xl">
+    <div role="dialog" aria-label={`Chat with ${AI}`} className="flex h-[34rem] max-h-[80vh] w-[min(24rem,calc(100vw-2rem))] animate-rise flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-2xl">
       <div className="flex items-start gap-3 border-b border-line bg-navy p-4 text-white">
         <MeeraMark />
         <div className="flex-1">
-          <p className="font-display font-bold">Meera <span className="ml-1 rounded bg-white/15 px-1.5 py-0.5 text-[11px] font-semibold">AI assistant</span></p>
+          <p className="font-display font-bold">{AI} <span className="ml-1 rounded bg-white/15 px-1.5 py-0.5 text-[11px] font-semibold">AI assistant</span></p>
           <p className="text-[12px] leading-snug text-white/70">May be recorded to improve answers. Never share passwords or payment details.</p>
         </div>
         <button aria-label="Close chat" onClick={onClose} className="-mr-2 -mt-2 flex h-10 w-10 items-center justify-center rounded-lg hover:bg-white/10"><X size={17} /></button>
@@ -143,7 +144,7 @@ export function ChatPanel({ onClose, lang, setLang }: { onClose: () => void; lan
             <p className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2 text-[14px] leading-snug ${m.role === "user" ? "bg-brand text-white" : "bg-bg"}`}>{m.content}</p>
           </div>
         ) : null))}
-        {busy && <p className="flex items-center gap-2 text-[13px] text-dim"><Loader2 size={15} className="animate-spin" aria-hidden /> Meera is typing…</p>}
+        {busy && <p className="flex items-center gap-2 text-[13px] text-dim"><Loader2 size={15} className="animate-spin" aria-hidden /> {AI} is typing…</p>}
         {!started && (
           <div className="flex flex-wrap gap-2 pt-1">
             {SUGGESTIONS[lang].map((s) => <button key={s} onClick={() => send(s)} className="min-h-[34px] rounded-full border border-line px-3 text-[12.5px] hover:bg-bg">{s}</button>)}
@@ -157,7 +158,7 @@ export function ChatPanel({ onClose, lang, setLang }: { onClose: () => void; lan
           <input id="meera-input" value={text} onChange={(e) => setText(e.target.value)} maxLength={1000} placeholder="Type your question…" autoComplete="off" className="field !min-h-[44px] flex-1" />
           <button disabled={busy || !text.trim()} aria-label="Send message" className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand text-white disabled:opacity-50"><Send size={16} /></button>
         </div>
-        <p className="mt-2 text-center text-[12px] text-dim">{started && live === "connecting" ? "Connecting to Meera… " : ""}Prefer a person? <Link href="/admissions" onClick={onClose} className="underline">Book a consultation</Link></p>
+        <p className="mt-2 text-center text-[12px] text-dim">{started && live === "connecting" ? `Connecting to ${AI}… ` : ""}Prefer a person? <Link href="/admissions" onClick={onClose} className="underline">Book a consultation</Link></p>
       </form>
     </div>
   );

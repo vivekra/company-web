@@ -10,7 +10,7 @@ The public website and content CMS for Talentegra, Chennai. Built with Next.js 1
 | --- | --- |
 | Home | `/` |
 | Programmes | `/programmes` (search and filters), `/categories/[slug]` (9 fields), `/programmes/[slug]` (8 programmes, each with a four-module accordion, a sticky consultation panel, a brochure form, Course and FAQ schema) |
-| Academy | `/learning-experience`, `/mentors` (AI mentors, labelled), `/career-pathways`, `/meera`, `/about`, `/insights`, `/insights/[slug]` |
+| Academy | `/learning-experience`, `/mentors` (AI mentors, labelled), `/career-pathways`, `/ai-assistant`, `/about`, `/insights`, `/insights/[slug]` |
 | Admissions | `/admissions` (consultation booking), `/brochure`, `/corporate-training` (corporate enquiry), `/contact`, `/faq`, `/thank-you` |
 | Legal | `/privacy-policy`, `/terms`, `/refund-policy` |
 | Certificates | `/verify`, `/verify/[id]` (reads TACRM's `verify_certificate` RPC; QR codes on certificates point here) |
@@ -100,6 +100,7 @@ The website is a standard Next.js app, so it runs on Render (Node web service), 
 | `RESEND_API_KEY`, `ADMISSIONS_ALERT_EMAIL`, `EMAIL_FROM` | Recommended | Email alert to admissions for every lead |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Recommended | Bot protection on forms |
 | `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, `MEERA_AGENT_NAME` | For Meera | Chat and voice sessions |
+| `NEXT_PUBLIC_ASSISTANT_NAME` (+ `_TA`, `_HI`) | Optional | The assistant's name everywhere on the site; default Meera. Set `ASSISTANT_NAME` in the agent to match, then redeploy |
 | `MEERA_AGENT_SECRET` | For Meera | Shared secret between the agent and `/api/meera/lead` |
 | `ANTHROPIC_API_KEY`, `CHAT_MODEL` | Optional | Meera's text fallback |
 | `NEXT_PUBLIC_GA_ID` | Optional | GA4, loaded only after cookie consent |

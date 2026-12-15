@@ -1,3 +1,4 @@
+import { AI } from "@/lib/assistant";
 import "server-only";
 import { serviceClient } from "./supabase/admin";
 
@@ -75,7 +76,7 @@ const LABEL: Record<LeadSource, string> = {
   brochure_request: "Brochure request",
   consultation_booking: "Consultation booking",
   corporate_enquiry: "Corporate enquiry",
-  ai_assistant: "Meera AI assistant",
+  ai_assistant: `${AI} AI assistant`,
 };
 
 async function alertAdmissions(lead: LeadInput) {

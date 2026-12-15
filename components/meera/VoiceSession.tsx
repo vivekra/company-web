@@ -1,4 +1,5 @@
 "use client";
+import { AI } from "@/lib/assistant";
 import "@livekit/components-styles";
 import { BarVisualizer, LiveKitRoom, RoomAudioRenderer, useLocalParticipant, useVoiceAssistant } from "@livekit/components-react";
 import { Mic, MicOff, PhoneOff } from "lucide-react";
@@ -6,7 +7,7 @@ import { Mic, MicOff, PhoneOff } from "lucide-react";
 const LABEL: Record<string, string> = {
   disconnected: "Connecting…",
   connecting: "Connecting…",
-  initializing: "Waking Meera up…",
+  initializing: `Waking ${AI} up…`,
   listening: "Listening…",
   thinking: "Thinking…",
   speaking: "Speaking…",

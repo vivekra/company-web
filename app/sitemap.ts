@@ -17,7 +17,7 @@ const STATIC: [string, number, MetadataRoute.Sitemap[number]["changeFrequency"]]
   ["/faq", 0.7, "monthly"],
   ["/contact", 0.7, "yearly"],
   ["/brochure", 0.6, "monthly"],
-  ["/meera", 0.5, "monthly"],
+  ["/ai-assistant", 0.5, "monthly"],
   ["/verify", 0.3, "yearly"],
   ["/privacy-policy", 0.2, "yearly"],
   ["/terms", 0.2, "yearly"],

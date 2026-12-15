@@ -1,3 +1,4 @@
+import { AI } from "@/lib/assistant";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { CheckCircle2, FileDown } from "lucide-react";
@@ -31,7 +32,7 @@ export default async function ThankYou({ searchParams }: { searchParams: Promise
         <p className="mt-6 text-[15px]">Need us sooner? Call <a href={SITE.phoneHref} className="font-semibold text-brand-text">{SITE.phone}</a> or email <a href={SITE.emailHref} className="font-semibold text-brand-text">{SITE.email}</a>.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/programmes" className="btn btn-ghost">Explore programmes</Link>
-          <OpenMeera mode="chat" className="btn btn-ghost">Ask Meera a question</OpenMeera>
+          <OpenMeera mode="chat" className="btn btn-ghost">Ask {AI} a question</OpenMeera>
           <Link href="/" className="btn btn-primary">Back to home</Link>
         </div>
       </div>
