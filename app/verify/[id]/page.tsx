@@ -7,7 +7,7 @@ import { PageHero, Section } from "@/components/ui";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Certificate verification", robots: { index: false, follow: false } };
 
-type Cert = { public_id: string; student_name: string; programme: string; issued_on: string; completed_on: string | null; status: "valid" | "revoked" };
+type Cert = { public_id: string; student_name: string; programme: string; issued_on: string; completed_on: string | null; enrolment_no?: string | null; modules?: string[]; status: "valid" | "revoked" };
 
 /** Reads through TACRM's security-definer function verify_certificate(p_public_id), which returns a jsonb object, or null when the id is unknown. */
 async function find(id: string): Promise<Cert | null> {
@@ -33,8 +33,13 @@ export default async function VerifyResult({ params }: { params: Promise<{ id: s
                 <dt className="text-dim">Certificate ID</dt><dd className="font-semibold">{cert.public_id}</dd>
                 <dt className="text-dim">Awarded to</dt><dd className="font-semibold">{cert.student_name}</dd>
                 <dt className="text-dim">Programme</dt><dd className="font-semibold">{cert.programme}</dd>
+                {cert.completed_on && <><dt className="text-dim">Completed on</dt><dd className="font-semibold">{new Date(cert.completed_on).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</dd></>}
+                {cert.enrolment_no && <><dt className="text-dim">Enrolment no.</dt><dd className="font-semibold">{cert.enrolment_no}</dd></>}
                 <dt className="text-dim">Issued on</dt><dd className="font-semibold">{new Date(cert.issued_on).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</dd>
               </dl>
+              {cert.modules && cert.modules.length > 0 && (
+                <div className="mt-5"><p className="text-[14px] text-dim">Modules completed</p><ol className="mt-1 list-decimal pl-5 text-[15px]">{cert.modules.map((m) => <li key={m}>{m}</li>)}</ol></div>
+              )}
             </>
           ) : (
             <>

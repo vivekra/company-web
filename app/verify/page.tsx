@@ -20,7 +20,7 @@ export default function Verify() {
         <form action={lookup} className="card flex max-w-2xl flex-col gap-3 sm:flex-row sm:items-end">
           <label className="flex-1">
             <span className="block text-[14px] font-semibold">Certificate ID</span>
-            <input name="id" required maxLength={40} pattern="[A-Za-z0-9-]+" placeholder="e.g. TG-2027-000123" className="field mt-1.5" />
+            <input name="id" required maxLength={40} pattern="[A-Za-z0-9-]+" placeholder="e.g. TA-2027-000123" className="field mt-1.5" />
           </label>
           <button className="btn btn-primary"><ShieldCheck size={17} aria-hidden /> Verify</button>
         </form>
